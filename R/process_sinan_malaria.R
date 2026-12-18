@@ -97,16 +97,17 @@ process_sinan_malaria <- function(data, municipality_data = TRUE) {
   if ("NU_IDADE_N" %in% variables_names) {
     data <- data %>%
       dplyr::mutate(
+        NU_IDADE_N = as.character(.data$NU_IDADE_N),
         NU_IDADE_N = dplyr::recode_values(
           .data$NU_IDADE_N,
-          999 ~ NA_integer_,
+          "999" ~ NA_character_,
           default = .data$NU_IDADE_N
         )
       ) %>%
       # Codigo e valor
       dplyr::mutate(
         idade_cod = substr(.data$NU_IDADE_N, 1, 1),
-        idade_value = as.numeric(substr(.data$NU_IDADE_N, 2, 3)),
+        idade_value = as.numeric(substr(.data$NU_IDADE_N, 2, 4)),
       ) %>%
       dplyr::mutate(
         IDADEminutos = dplyr::recode_values(
