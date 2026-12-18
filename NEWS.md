@@ -1,3 +1,10 @@
+# microdatasus (development version)
+
+* `process_sinan_*()` now read the age value from the last three digits of
+  `NU_IDADE_N` (e.g. `4018` is 18 years and `3009` is 9 months), accept
+  `NU_IDADE_N` as character or numeric, and no longer write the `SOROTIPO` and
+  `HOSPITALIZ` labels into `RESUL_PCR_` and `IMUNOH_N` (#146).
+
 # microdatasus 3.0.0
 
 ## Downloads
