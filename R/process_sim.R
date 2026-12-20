@@ -32,6 +32,17 @@ process_sim <- function(data, municipality_data = TRUE) {
   # Variables names
   variables_names <- names(data)
 
+  # Convert invalid UTF-8 strings from latin1
+  data <- data %>%
+    dplyr::mutate(dplyr::across(
+      dplyr::where(is.character),
+      function(x) {
+        invalid <- !validUTF8(x)
+        x[invalid] <- iconv(x[invalid], from = "latin1", to = "UTF-8")
+        x
+      }
+    ))
+
   # Use dtplyr
   # data <- dtplyr::lazy_dt(data)
 
