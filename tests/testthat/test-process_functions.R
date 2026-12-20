@@ -104,3 +104,19 @@ test_that("sinan-chagas at 2023", {
   )
   expect_true("tbl_df" %in% class(sinan_chagas))
 })
+
+test_that("sim do handles latin1 bytes", {
+  skip_if_not(l10n_info()[["UTF-8"]])
+  sim_latin1 <- sim_do_sample[1:2, ]
+  sim_latin1$ESTCIV[1] <- rawToChar(as.raw(0xb2))
+  sim_latin1$IDADEMAE[1] <- rawToChar(as.raw(0xa0))
+  sim_latin1$CODMUNRES[1] <- rawToChar(as.raw(c(0x32, 0xb2)))
+  sim_latin1$LINHAA[1] <- rawToChar(as.raw(c(0x2a, 0x49, 0x31, 0x30, 0x58, 0xa0)))
+  sim <- suppressWarnings(
+    process_sim(data = sim_latin1, municipality_data = FALSE)
+  )
+  expect_true("tbl_df" %in% class(sim))
+  expect_equal(sim$ESTCIV[1], "\u00b2")
+  expect_equal(sim$LINHAA[1], "*I10X\u00a0")
+  expect_true(all(validUTF8(unlist(sim))))
+})

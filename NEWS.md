@@ -57,6 +57,9 @@
 ## Processing, documentation, and testing
 
 * Adopts `dplyr::recode_values()` because `dplyr::case_match()` is deprecated.
+* `process_sim()` converts character values that are not valid UTF-8 from
+  latin1 before processing, avoiding "invalid multibyte string" errors in SIM-DO
+  files from 1999 to 2001 (#64).
 * Expands and corrects the documentation for all public functions, including
   network behavior, actual return types, compatibility arguments, and links to
   the corresponding chapters of the book *Sistemas de Informação em Saúde no
